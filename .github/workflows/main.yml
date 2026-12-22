@@ -10,8 +10,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
+      - run: unzip -o lutaanime-v2.zip
       - run: sh gradlew build
+        working-directory: lutaanime
       - uses: actions/upload-artifact@v4
         with:
           name: mod
-          path: build/libs/*.jar
+          path: lutaanime/build/libs/*.jar
