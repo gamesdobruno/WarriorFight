@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "br.lutaanime.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["SkinMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

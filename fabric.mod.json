@@ -4,6 +4,7 @@
   "version": "${version}",
   "name": "Luta Anime",
   "environment": "*",
+  "mixins": [{ "config": "lutaanime.client.mixins.json", "environment": "client" }],
   "entrypoints": {
     "main": ["br.lutaanime.LutaAnime"],
     "client": ["br.lutaanime.client.LutaAnimeClient"]

@@ -1,6 +1,12 @@
 package br.lutaanime.client;
 
+import br.lutaanime.Aparencia;
 import br.lutaanime.LutaAnime;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -14,6 +20,7 @@ import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
 public class LutaAnimeClient implements ClientModInitializer {
+    public static final Map<UUID, int[]> APARENCIAS = new HashMap<>();
     private static boolean mostrarAviso = false;
 
     @Override
@@ -32,7 +39,20 @@ public class LutaAnimeClient implements ClientModInitializer {
             client.execute(() -> mostrarAviso = !jaEscolheu);
         });
 
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> mostrarAviso = false);
+        ClientPlayNetworking.registerGlobalReceiver(LutaAnime.APARENCIA, (client, handler, buf, sender) -> {
+            UUID id = buf.readUUID();
+            int[] aparencia = Aparencia.ler(buf);
+            client.execute(() -> APARENCIAS.put(id, aparencia));
+        });
+
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((tipo, renderer, helper, contexto) -> {
+            if (renderer instanceof PlayerRenderer jogador) helper.register(new CamadaPecas(jogador));
+        });
+
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            mostrarAviso = false;
+            APARENCIAS.clear();
+        });
 
         HudRenderCallback.EVENT.register((graficos, delta) -> {
             Minecraft mc = Minecraft.getInstance();

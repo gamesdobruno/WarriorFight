@@ -19,8 +19,8 @@ public class Dados extends SavedData {
         return escolhas.get(id);
     }
 
-    public void definir(UUID id, int raca, int estilo) {
-        escolhas.put(id, new int[] {raca, estilo});
+    public void definir(UUID id, int[] aparencia) {
+        escolhas.put(id, aparencia);
         setDirty();
     }
 
@@ -28,7 +28,7 @@ public class Dados extends SavedData {
         Dados dados = new Dados();
         for (String chave : tag.getAllKeys()) {
             int[] valor = tag.getIntArray(chave);
-            if (valor.length == 2) dados.escolhas.put(UUID.fromString(chave), valor);
+            if (valor.length == Aparencia.LIMITES.length) dados.escolhas.put(UUID.fromString(chave), valor);
         }
         return dados;
     }
