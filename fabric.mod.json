@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "lutaanime",
+  "version": "${version}",
+  "name": "Luta Anime",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["br.lutaanime.LutaAnime"],
+    "client": ["br.lutaanime.client.LutaAnimeClient"]
+  },
+  "depends": { "fabricloader": ">=0.15.0", "minecraft": "1.20.1", "java": ">=17", "fabric-api": "*" }
+}
